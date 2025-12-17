@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.table-card{
+  background:#ffffff;
+  padding:24px;
+  border-radius:22px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.08);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th, td{
+  padding:14px;
+  text-align:left;
+  font-size:14px;
+}
+
+th{
+  color:#657166;
+  border-bottom:1px solid #CFD6C4;
+}
+
+tr:hover{
+  background:#DAEBE3;
+}
+
+a.profile-link{
+  color:#99CDD8;
+  text-decoration:none;
+}
+</style>
+
+<div class="table-card">
+  <h2>Students</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ERP</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Profile</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for student in students %}
+      <tr>
+        <td>{{ student.erp }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.department }}</td>
+        <td>
+          <a class="profile-link" href="{% url 'student_profile' student.erp %}">
+            View
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

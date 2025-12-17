@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.profile-card{
+  max-width:600px;
+  margin:auto;
+  background:#ffffff;
+  padding:36px;
+  border-radius:22px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.08);
+}
+
+.profile-row{
+  display:flex;
+  justify-content:space-between;
+  padding:14px 0;
+  border-bottom:1px solid #CFD6C4;
+}
+
+.profile-row span{
+  color:#657166;
+}
+</style>
+
+<div class="profile-card">
+  <h2>Student Profile</h2>
+
+  <div class="profile-row">
+    <span>ERP ID</span>
+    <strong>{{ student.erp }}</strong>
+  </div>
+
+  <div class="profile-row">
+    <span>Name</span>
+    <strong>{{ student.name }}</strong>
+  </div>
+
+  <div class="profile-row">
+    <span>Department</span>
+    <strong>{{ student.department }}</strong>
+  </div>
+
+  <div class="profile-row">
+    <span>Books Issued</span>
+    <strong>{{ student.no_of_books }}</strong>
+  </div>
+</div>
+
+{% endblock %}

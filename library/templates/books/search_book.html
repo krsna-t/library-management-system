@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Search Book{% endblock %}
+{% block page_title %}Search Book{% endblock %}
+
+{% block content %}
+
+<style>
+.search-wrapper{
+  max-width:420px;
+  margin:40px auto 0;
+}
+
+.search-card{
+  background:var(--white);
+  padding:30px;
+  border-radius:22px;
+  box-shadow:0 30px 80px rgba(0,0,0,.12);
+}
+
+.search-card h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.search-card input{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid rgba(101,113,102,.18);
+  margin-bottom:16px;
+  font-size:14px;
+}
+
+.search-card input:focus{
+  outline:none;
+  border-color:var(--primary);
+}
+
+.search-card button{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  border:none;
+  background:linear-gradient(135deg,var(--primary),var(--sage));
+  font-weight:500;
+  cursor:pointer;
+  color:var(--text);
+}
+
+.results{
+  margin-top:24px;
+}
+
+.result{
+  background:var(--mint);
+  padding:14px;
+  border-radius:14px;
+  margin-bottom:10px;
+}
+</style>
+
+<div class="search-wrapper">
+  <div class="search-card">
+
+    <h2>Search Book</h2>
+
+    <form method="GET">
+      <input name="query" placeholder="Search by Title / Author / ID" value="{{ query }}">
+      <button>Search</button>
+    </form>
+
+    {% if books %}
+      <div class="results">
+        {% for book in books %}
+          <div class="result">
+            <strong>{{ book.title }}</strong><br>
+            {{ book.author }} • {{ book.book_id }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}

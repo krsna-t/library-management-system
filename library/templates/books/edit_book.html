@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Book{% endblock %}
+{% block page_title %}Edit Book{% endblock %}
+
+{% block content %}
+
+<style>
+.edit-wrapper{
+  max-width:420px;
+  margin:40px auto 0;
+}
+
+.edit-card{
+  background:var(--white);
+  padding:28px;
+  border-radius:22px;
+  box-shadow:0 30px 80px rgba(0,0,0,.12);
+}
+
+.edit-card h2{
+  text-align:center;
+  margin-bottom:18px;
+}
+
+.edit-card input{
+  width:100%;
+  padding:14px 16px;
+  margin-bottom:14px;
+  border-radius:14px;
+  border:1px solid rgba(101,113,102,.18);
+  font-size:14px;
+}
+
+.edit-card input:focus{
+  outline:none;
+  border-color:var(--primary);
+}
+
+.actions{
+  display:flex;
+  gap:12px;
+  margin-top:12px;
+}
+
+.actions a,
+.actions button{
+  flex:1;
+  padding:14px;
+  border-radius:14px;
+  border:none;
+  font-weight:500;
+  cursor:pointer;
+  text-align:center;
+}
+
+.save{
+  background:var(--primary);
+  color:var(--white);
+}
+
+.cancel{
+  background:var(--sage);
+  color:var(--text);
+  text-decoration:none;
+}
+
+.delete{
+  margin-top:14px;
+  width:100%;
+  background:var(--coral);
+  color:#fff;
+  padding:14px;
+  border-radius:14px;
+  border:none;
+  cursor:pointer;
+}
+</style>
+
+<div class="edit-wrapper">
+  <div class="edit-card">
+
+    <h2>Edit Book</h2>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <input name="title" value="{{ book.title }}" placeholder="Book Title">
+      <input name="author" value="{{ book.author }}" placeholder="Author">
+      <input name="edition" value="{{ book.edition }}" placeholder="Edition">
+      <input name="price" value="{{ book.price }}" placeholder="Price">
+
+      <div class="actions">
+        <a href="{% url 'show_book' %}" class="cancel">Cancel</a>
+        <button class="save">Save</button>
+      </div>
+    </form>
+
+    <form method="POST" action="{% url 'delete_book' %}">
+      {% csrf_token %}
+      <input type="hidden" name="book_id" value="{{ book.book_id }}">
+      <button class="delete">Delete Book</button>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

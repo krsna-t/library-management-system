@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}All Books{% endblock %}
+{% block page_title %}Books Inventory{% endblock %}
+
+{% block content %}
+
+<style>
+.table-wrapper{
+  max-width:1000px;
+  margin:0 auto;
+}
+
+.table-card{
+  background:var(--white);
+  border-radius:22px;
+  padding:24px;
+  box-shadow:0 30px 80px rgba(0,0,0,.12);
+}
+
+.table-card h2{
+  margin-bottom:20px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+}
+
+th, td{
+  padding:14px;
+  text-align:left;
+}
+
+th{
+  background:var(--bg);
+  font-weight:600;
+}
+
+tr:not(:last-child){
+  border-bottom:1px solid rgba(101,113,102,.18);
+}
+
+.action{
+  text-decoration:none;
+  padding:6px 14px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--primary),var(--sage));
+  color:var(--text);
+  font-size:13px;
+}
+</style>
+
+<div class="table-wrapper">
+
+  <div class="table-card">
+    <h2>Books</h2>
+
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Action</th>
+      </tr>
+
+      {% for book in books %}
+      <tr>
+        <td>{{ book.book_id }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>
+          <a class="action" href="{% url 'edit_book' %}?id={{ book.book_id }}">
+            Edit
+          </a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="4">No books found.</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+  </div>
+
+</div>
+
+{% endblock %}

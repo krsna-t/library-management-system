@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Book{% endblock %}
+{% block page_title %}Delete Book{% endblock %}
+
+{% block content %}
+
+<style>
+/* Page-specific styles only */
+.delete-wrapper{
+  max-width:420px;
+  margin:60px auto 0;
+}
+
+.delete-card{
+  background:var(--white);
+  padding:32px;
+  border-radius:22px;
+  box-shadow:0 30px 80px rgba(0,0,0,.12);
+  text-align:center;
+}
+
+.warning-icon{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:var(--coral);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  margin:0 auto 18px;
+}
+
+.delete-card h2{
+  margin:0 0 8px;
+  font-size:22px;
+  font-weight:600;
+}
+
+.delete-card p{
+  margin:0 0 24px;
+  font-size:14px;
+  line-height:1.6;
+  opacity:.8;
+}
+
+.delete-card form{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.delete-card input{
+  padding:14px 16px;
+  border-radius:14px;
+  border:1px solid rgba(101,113,102,.18);
+  font-size:14px;
+  outline:none;
+}
+
+.delete-card input:focus{
+  border-color:var(--primary);
+}
+
+.actions{
+  display:flex;
+  gap:12px;
+  margin-top:10px;
+}
+
+.actions a,
+.actions button{
+  flex:1;
+  padding:14px;
+  border-radius:14px;
+  font-size:14px;
+  font-weight:500;
+  cursor:pointer;
+  text-align:center;
+  border:none;
+}
+
+.btn-cancel{
+  background:var(--sage);
+  color:var(--text);
+  text-decoration:none;
+}
+
+.btn-delete{
+  background:var(--coral);
+  color:#fff;
+  box-shadow:0 12px 25px rgba(243,195,178,.6);
+}
+
+.btn-delete:hover{
+  box-shadow:0 16px 30px rgba(243,195,178,.75);
+}
+</style>
+
+<div class="delete-wrapper">
+
+  <div class="delete-card">
+
+    <div class="warning-icon">!</div>
+
+    <h2>Delete Book</h2>
+    <p>
+      This action is permanent.  
+      Please enter the <strong>Book ID</strong> to confirm deletion.
+    </p>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <input
+        type="text"
+        name="book_id"
+        placeholder="Enter Book ID"
+        required
+      >
+
+      <div class="actions">
+        <a href="{% url 'dashboard' %}" class="btn-cancel">
+          Cancel
+        </a>
+
+        <button type="submit" class="btn-delete">
+          Delete Book
+        </button>
+      </div>
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}

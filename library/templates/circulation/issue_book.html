@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Issue Book{% endblock %}
+{% block page_title %}Issue Book{% endblock %}
+
+{% block content %}
+
+<style>
+.issue-wrapper{
+  max-width:420px;
+  margin:40px auto 0;
+}
+
+.issue-card{
+  background:rgba(255,255,255,0.75);
+  border-radius:20px;
+  padding:26px;
+  box-shadow:0 30px 80px rgba(0,0,0,.08);
+}
+
+.issue-card h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.section{
+  margin-bottom:18px;
+}
+
+.issue-card label{
+  font-size:13px;
+  display:block;
+  margin-bottom:6px;
+}
+
+.issue-card input{
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid var(--sage);
+}
+
+.preview{
+  background:var(--mint);
+  padding:14px;
+  border-radius:14px;
+  margin-top:10px;
+}
+
+.badge{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:10px;
+  font-size:12px;
+  background:var(--primary);
+  color:#fff;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  border:none;
+  background:linear-gradient(135deg,var(--primary),var(--text));
+  color:#fff;
+  font-size:15px;
+  cursor:pointer;
+}
+</style>
+
+<div class="issue-wrapper">
+  <form class="issue-card" method="POST">
+    {% csrf_token %}
+
+    <h2>Issue Book</h2>
+
+    <div class="section">
+      <label>Student ERP / ID</label>
+      <input name="erp" placeholder="e.g. 2023-CS-042">
+    </div>
+
+    <div class="section">
+      <label>Book ID</label>
+      <input name="book_id" placeholder="Enter Book ID">
+    </div>
+
+    <button type="submit">Confirm Issue</button>
+  </form>
+</div>
+
+{% endblock %}

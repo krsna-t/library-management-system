@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Overdue Books{% endblock %}
+{% block page_title %}Overdue Books{% endblock %}
+
+{% block content %}
+
+<style>
+.overdue-wrapper{
+  max-width:800px;
+  margin:0 auto;
+}
+
+.overdue-card{
+  background:var(--white);
+  border-radius:20px;
+  padding:24px;
+}
+
+.item{
+  padding:16px;
+  border-radius:14px;
+  background:var(--coral);
+  margin-bottom:12px;
+}
+</style>
+
+<div class="overdue-wrapper">
+  <div class="overdue-card">
+    <h2>Overdue Books</h2>
+
+    {% for student in students %}
+      <div class="item">
+        <strong>{{ student.name }}</strong><br>
+        Books issued: {{ student.no_of_books }}
+      </div>
+    {% empty %}
+      <p>No overdue books 🎉</p>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}
