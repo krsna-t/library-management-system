@@ -1,7 +1,40 @@
-<div class="menu">
+{% comment %} <div class="menu">
   <a href="{% url 'dashboard' %}">Dashboard</a>
   <a href="{% url 'add_book' %}">Add Book</a>
   <a href="{% url 'issue_book' %}">Issue Book</a>
   <a href="{% url 'return_book' %}">Return Book</a>
   <a href="{% url 'issue_history' %}">Reports</a>
-</div>
+</div> {% endcomment %}
+{% comment %} <div class="sidebar">
+  <h2>Library</h2>
+
+  <div class="menu-section">
+    <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
+  </div>
+
+  <div class="menu-section">
+    <p class="menu-title">📚 Books</p>
+    <a href="{% url 'add_book' %}">Add Book</a>
+    <a href="{% url 'show_book' %}">Show Books</a>
+    <a href="{% url 'search_book' %}">Search Book</a>
+    <a href="{% url 'delete_book' %}">Delete Book</a>
+  </div>
+
+  <div class="menu-section">
+    <p class="menu-title">🔄 Circulation</p>
+    <a href="{% url 'issue_book' %}">Issue Book</a>
+    <a href="{% url 'return_book' %}">Return Book</a>
+  </div>
+
+  <div class="menu-section">
+    <p class="menu-title">🎓 Students</p>
+    <a href="{% url 'add_student' %}">Add Student</a>
+    <a href="{% url 'show_students' %}">Show Students</a>
+  </div>
+
+  <div class="menu-section">
+    <p class="menu-title">📊 Reports</p>
+    <a href="{% url 'issue_history' %}">Issue History</a>
+    <a href="{% url 'overdue_books' %}">Overdue Books</a>
+  </div>
+</div> {% endcomment %}

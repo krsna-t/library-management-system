@@ -5,7 +5,7 @@
 
 {% block content %}
 
-<style>
+{% comment %} <style>
 /* Page-specific styles only */
 .add-container{
   max-width:420px;
@@ -148,6 +148,99 @@ input:focus, select:focus{
 
   </form>
 
-</div>
+</div> {% endcomment %}
 
+
+<style>
+.page{
+  max-width:520px;
+  margin:40px auto;
+  padding:24px;
+}
+
+.card{
+  background:#fff;
+  border-radius:22px;
+  padding:28px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.08);
+}
+
+.cover-upload{
+  width:140px;
+  height:200px;
+  margin:0 auto 24px;
+  border-radius:18px;
+  border:1px dashed #CFD6C4;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  color:#657166;
+  background:#F7FAF9;
+}
+
+.field{
+  margin-bottom:16px;
+}
+
+label{
+  font-size:13px;
+  color:#657166;
+  display:block;
+  margin-bottom:6px;
+}
+
+input{
+  width:100%;
+  padding:14px 16px;
+  border-radius:14px;
+  border:1px solid #CFD6C4;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border-radius:16px;
+  border:none;
+  background:#99CDD8;
+  color:#fff;
+  font-size:15px;
+  font-weight:600;
+  margin-top:12px;
+  cursor:pointer;
+}
+
+/* Mobile */
+@media(max-width:480px){
+  .page{ padding:16px; }
+}
+</style>
+
+<div class="page">
+  <div class="card">
+    <div class="cover-upload">Upload Cover</div>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="field">
+        <label>Book ID</label>
+        <input name="book_id">
+      </div>
+
+      <div class="field">
+        <label>Title</label>
+        <input name="title">
+      </div>
+
+      <div class="field">
+        <label>Author</label>
+        <input name="author">
+      </div>
+
+      <button>Add Book</button>
+    </form>
+  </div>
+</div>
 {% endblock %}
+

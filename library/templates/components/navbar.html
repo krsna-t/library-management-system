@@ -1,23 +1,61 @@
-<div class="navbar">
-  <div class="nav-title">Library Admin</div>
+<nav class="navbar">
+  <div class="nav-inner">
 
-  <div class="nav-actions">
-    🔔
-    <div class="avatar"></div>
+    <!-- LEFT : LOGO -->
+    <div class="logo" onclick="location.href='{% url 'dashboard' %}'">
+      Library
+    </div>
+
+    <!-- CENTER : PILL MENU -->
+    <div class="nav-pill">
+
+      <div class="nav-item">
+        <div class="nav-btn" onclick="toggleMenu(this)">Books</div>
+        <div class="dropdown">
+          <a href="{% url 'add_book' %}">Add Book</a>
+          <a href="{% url 'show_books' %}">Show Books</a>
+          <a href="{% url 'search_book' %}">Search Book</a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <div class="nav-btn" onclick="toggleMenu(this)">Circulation</div>
+        <div class="dropdown">
+          <a href="{% url 'issue_book' %}">Issue Book</a>
+          <a href="{% url 'return_book' %}">Return Book</a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <div class="nav-btn" onclick="toggleMenu(this)">Students</div>
+        <div class="dropdown">
+          <a href="{% url 'add_student' %}">Add Student</a>
+          <a href="{% url 'show_students' %}">Show Students</a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <div class="nav-btn" onclick="toggleMenu(this)">Reports</div>
+        <div class="dropdown">
+          <a href="{% url 'issue_history' %}">Issue History</a>
+          <a href="{% url 'overdue_books' %}">Overdue Books</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT : PROFILE -->
+    <div class="nav-profile nav-item">
+      <div class="avatar" onclick="toggleProfile()">A</div>
+      <span onclick="toggleProfile()">admin</span>
+
+      <div class="dropdown profile-menu">
+        <a href="#">About Library</a>
+        <a href="#">Contact Developer</a>
+        <hr>
+        <a href="{% url 'login' %}" class="logout">Logout</a>
+      </div>
+    </div>
+
   </div>
-</div>
-
-<style>
-.nav-actions{
-  display:flex;
-  gap:14px;
-  align-items:center;
-}
-
-.avatar{
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  background:var(--primary);
-}
-</style>
+</nav>
