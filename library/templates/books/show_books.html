@@ -71,7 +71,7 @@ tr:not(:last-child){
         <td>{{ book.title }}</td>
         <td>{{ book.author }}</td>
         <td>
-          <a class="action" href="{% url 'edit_book' %}?id={{ book.book_id }}">
+          <a class="action" href="{% url 'edit_book' book.book_id %}">
             Edit
           </a>
         </td>
